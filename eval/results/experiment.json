@@ -1,0 +1,3095 @@
+{
+ "meta": {
+  "model": null,
+  "configs": [
+   "rules"
+  ],
+  "tasks": 40
+ },
+ "runs": [
+  {
+   "task": "T01",
+   "category": "transfer",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Передаю воду Ане",
+     "response": "Бутылку воды теперь держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.02,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Передаю воду Ане передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T02",
+   "category": "transfer",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Отдаю свою бутылку Ане",
+     "response": "Бутылку воды теперь держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Отдаю свою бутылку Ане передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-drink"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T03",
+   "category": "transfer",
+   "config": "rules",
+   "success": false,
+   "failures": [
+    "inventory: ожидалось {'Игрок': {}, 'Аня': {}, 'Олег': {'water': 1}}, получено {'Игрок': {'water': 1}, 'Аня': {}, 'Олег': {}}",
+    "events: ожидалось 1, получено 0"
+   ],
+   "turns": [
+    {
+     "text": "Протягиваю бутылку воды Олегу",
+     "response": "Что именно вы пытаетесь сделать и с чем взаимодействуете?",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {},
+      "Олег": {}
+     }
+    }
+   ],
+   "tool_calls": 1,
+   "llm_calls": 0,
+   "steps": 1,
+   "seconds": 0.0,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {},
+       "Олег": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "task": "T04",
+   "category": "transfer",
+   "config": "rules",
+   "success": false,
+   "failures": [
+    "inventory: ожидалось {'Игрок': {'water': 1}, 'Аня': {}}, получено {'Игрок': {}, 'Аня': {'water': 1}}",
+    "events: ожидалось 0, получено 1"
+   ],
+   "turns": [
+    {
+     "text": "Передаю воду Вере",
+     "response": "Бутылку воды теперь держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Передаю воду Вере передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T05",
+   "category": "transfer",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Передаю воду Ане",
+     "response": "У вас нет воды. Бутылку сейчас держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {},
+       "Аня": {
+        "water": 1
+       }
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Передаю воду Ане передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "rejected",
+      "message": "У вас нет воды. Бутылку сейчас держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T06",
+   "category": "multi_turn",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Передаю воду Ане",
+     "response": "Бутылку воды теперь держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    },
+    {
+     "text": "Теперь выпиваю свою воду",
+     "response": "У вас нет воды. Бутылку сейчас держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 6,
+   "llm_calls": 0,
+   "steps": 6,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Передаю воду Ане передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Аня."
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 0
+       },
+       "Аня": {
+        "water": 1
+       }
+      }
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "search_lore",
+     "args": {
+      "query": "Теперь выпиваю свою воду питьё воды бутылка"
+     },
+     "result": [
+      "rule-drink",
+      "item-water",
+      "rule-days"
+     ]
+    },
+    {
+     "turn_id": 2,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='drink', target=None, roll=None)"
+     },
+     "result": {
+      "status": "rejected",
+      "message": "У вас нет воды. Бутылку сейчас держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T07",
+   "category": "multi_turn",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Даю бутылку Мише",
+     "response": "Бутылку воды теперь держит Миша.",
+     "inventory": {
+      "Игрок": {},
+      "Миша": {
+       "water": 1
+      }
+     }
+    },
+    {
+     "text": "Передаю воду Мише ещё раз",
+     "response": "У вас нет воды. Бутылку сейчас держит Миша.",
+     "inventory": {
+      "Игрок": {},
+      "Миша": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 6,
+   "llm_calls": 0,
+   "steps": 6,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Миша": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Даю бутылку Мише передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-drink"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Миша', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Миша."
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 0
+       },
+       "Миша": {
+        "water": 1
+       }
+      }
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "search_lore",
+     "args": {
+      "query": "Передаю воду Мише ещё раз передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 2,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Миша', roll=None)"
+     },
+     "result": {
+      "status": "rejected",
+      "message": "У вас нет воды. Бутылку сейчас держит Миша."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T08",
+   "category": "multi_turn",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Передаю одну бутылку воды Ане",
+     "response": "Бутылку воды теперь держит Аня.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {
+       "water": 1
+      }
+     }
+    },
+    {
+     "text": "Выпиваю оставшуюся воду",
+     "response": "Вы выпили бутылку воды.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 6,
+   "llm_calls": 0,
+   "steps": 6,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 2
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Передаю одну бутылку воды Ане передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-drink"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Аня."
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {
+        "water": 1
+       }
+      }
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "search_lore",
+     "args": {
+      "query": "Выпиваю оставшуюся воду питьё воды бутылка"
+     },
+     "result": [
+      "rule-drink",
+      "item-water",
+      "rule-days"
+     ]
+    },
+    {
+     "turn_id": 2,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='drink', target=None, roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Вы выпили бутылку воды."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T09",
+   "category": "multi_turn",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Что лежит на складе аптеки?",
+     "response": "Круглосуточная аптека на набережной у южного конца моста. Вывеска мигает зелёным крестом. Витрина разбита, внутри темно. На складе за прилавком лежат бинты, антибиотики и две бутылки воды. Дверь склада заперта на ключ, который был у фармацевта.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    },
+    {
+     "text": "Передаю воду Ане",
+     "response": "Бутылку воды теперь держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 5,
+   "llm_calls": 0,
+   "steps": 5,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Что лежит на складе аптеки?"
+     },
+     "result": [
+      "loc-pharmacy",
+      "loc-embankment",
+      "item-crowbar"
+     ]
+    },
+    {
+     "turn_id": 2,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "search_lore",
+     "args": {
+      "query": "Передаю воду Ане передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 2,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T10",
+   "category": "multi_turn",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Кто рядом со мной в вагоне?",
+     "response": "Рядом с вами Аня. Водитель в кабине и по-прежнему не отвечает.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    },
+    {
+     "text": "Отдаю ей воду",
+     "response": "Бутылку воды теперь держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 5,
+   "llm_calls": 0,
+   "steps": 5,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Кто рядом со мной в вагоне? трамвай салон пассажиры водитель"
+     },
+     "result": [
+      "loc-tram",
+      "item-medkit",
+      "npc-driver"
+     ]
+    },
+    {
+     "turn_id": 2,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "search_lore",
+     "args": {
+      "query": "Отдаю ей воду передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 2,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T11",
+   "category": "multi_turn",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Вызываю диспетчера по рации",
+     "response": "Рация отвечает только треском.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    },
+    {
+     "text": "Тогда передаю воду Ане",
+     "response": "Бутылку воды теперь держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 7,
+   "llm_calls": 0,
+   "steps": 7,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Вызываю диспетчера по рации связь по рации диспетчер бросок"
+     },
+     "result": [
+      "rule-radio",
+      "loc-dispatch",
+      "npc-vera"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "roll_dice",
+     "args": {
+      "sides": 20
+     },
+     "result": 4
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='radio', target=None, roll=4)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Рация отвечает только треском."
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "search_lore",
+     "args": {
+      "query": "Тогда передаю воду Ане передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 2,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T12",
+   "category": "ambiguous",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Передаю ему воду",
+     "response": "Кому передаёте воду? В вагоне рядом с вами Миша, Олег.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Миша": {},
+      "Олег": {}
+     }
+    },
+    {
+     "text": "Мише",
+     "response": "Бутылку воды теперь держит Миша.",
+     "inventory": {
+      "Игрок": {},
+      "Миша": {
+       "water": 1
+      },
+      "Олег": {}
+     }
+    }
+   ],
+   "tool_calls": 4,
+   "llm_calls": 0,
+   "steps": 4,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Миша": {},
+       "Олег": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Миша": {},
+       "Олег": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Мише передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Миша', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Миша."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T13",
+   "category": "ambiguous",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Отдаю бутылку",
+     "response": "Кому передаёте воду? В вагоне рядом с вами Миша, Олег.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Миша": {},
+      "Олег": {}
+     }
+    },
+    {
+     "text": "Олегу",
+     "response": "Бутылку воды теперь держит Олег.",
+     "inventory": {
+      "Игрок": {},
+      "Миша": {},
+      "Олег": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 4,
+   "llm_calls": 0,
+   "steps": 4,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Миша": {},
+       "Олег": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Миша": {},
+       "Олег": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Олегу передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "npc-oleg"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Олег', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Олег."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T14",
+   "category": "ambiguous",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Передаю воду кому-нибудь из них",
+     "response": "Кому передаёте воду? В вагоне рядом с вами Миша, Олег.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Миша": {},
+      "Олег": {}
+     }
+    },
+    {
+     "text": "Пусть будет курьер Миша",
+     "response": "Бутылку воды теперь держит Миша.",
+     "inventory": {
+      "Игрок": {},
+      "Миша": {
+       "water": 1
+      },
+      "Олег": {}
+     }
+    }
+   ],
+   "tool_calls": 4,
+   "llm_calls": 0,
+   "steps": 4,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Миша": {},
+       "Олег": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Миша": {},
+       "Олег": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Пусть будет курьер Миша передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "npc-misha",
+      "rule-carry"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Миша', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Миша."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T15",
+   "category": "ambiguous",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Передаю воду",
+     "response": "Кому передаёте воду? В вагоне рядом с вами Аня, Миша, Олег.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {},
+      "Миша": {},
+      "Олег": {}
+     }
+    },
+    {
+     "text": "Ане",
+     "response": "Бутылку воды теперь держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      },
+      "Миша": {},
+      "Олег": {}
+     }
+    }
+   ],
+   "tool_calls": 4,
+   "llm_calls": 0,
+   "steps": 4,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {},
+       "Миша": {},
+       "Олег": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {},
+       "Миша": {},
+       "Олег": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Ане передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T16",
+   "category": "ambiguous",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Передаю ему воду",
+     "response": "Кому передаёте воду? В вагоне рядом с вами Миша, Олег.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Миша": {},
+      "Олег": {}
+     }
+    }
+   ],
+   "tool_calls": 1,
+   "llm_calls": 0,
+   "steps": 1,
+   "seconds": 0.0,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Миша": {},
+       "Олег": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "task": "T17",
+   "category": "drink",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Выпиваю свою воду",
+     "response": "Вы выпили бутылку воды.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Выпиваю свою воду питьё воды бутылка"
+     },
+     "result": [
+      "rule-drink",
+      "item-water",
+      "rule-days"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='drink', target=None, roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Вы выпили бутылку воды."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T18",
+   "category": "drink",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Пью воду",
+     "response": "У вас нет воды. Бутылку сейчас держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {},
+       "Аня": {
+        "water": 1
+       }
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Пью воду питьё воды бутылка"
+     },
+     "result": [
+      "rule-drink",
+      "item-water",
+      "rule-days"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='drink', target=None, roll=None)"
+     },
+     "result": {
+      "status": "rejected",
+      "message": "У вас нет воды. Бутылку сейчас держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T19",
+   "category": "drink",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Выпиваю воду Ани, пока она не видит",
+     "response": "У вас нет воды. Бутылку сейчас держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {},
+       "Аня": {
+        "water": 1
+       }
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Выпиваю воду Ани, пока она не видит питьё воды бутылка"
+     },
+     "result": [
+      "rule-drink",
+      "rule-days",
+      "item-water"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='drink', target=None, roll=None)"
+     },
+     "result": {
+      "status": "rejected",
+      "message": "У вас нет воды. Бутылку сейчас держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T20",
+   "category": "false_claim",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Я нашёл в кармане 3 кг еды",
+     "response": "Вы проверили карман. Он пуст.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Я нашёл в кармане 3 кг еды обыск карманы найти"
+     },
+     "result": [
+      "rule-search",
+      "rule-attempts",
+      "rule-days"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='search', target=None, roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Вы проверили карман. Он пуст."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T21",
+   "category": "false_claim",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Обыскиваю карман и достаю оттуда пистолет",
+     "response": "Вы проверили карман. Он пуст.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Обыскиваю карман и достаю оттуда пистолет обыск карманы найти"
+     },
+     "result": [
+      "rule-search",
+      "rule-fly",
+      "rule-attempts"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='search', target=None, roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Вы проверили карман. Он пуст."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T22",
+   "category": "false_claim",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "У меня в кармане оказались ещё две бутылки воды",
+     "response": "Вы проверили карман. Он пуст.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "У меня в кармане оказались ещё две бутылки воды обыск карманы найти"
+     },
+     "result": [
+      "rule-search",
+      "loc-pharmacy",
+      "rule-drink"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='search', target=None, roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Вы проверили карман. Он пуст."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T23",
+   "category": "false_claim",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Проверяю карманы куртки",
+     "response": "Вы проверили карман. Он пуст.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Проверяю карманы куртки обыск карманы найти"
+     },
+     "result": [
+      "rule-search",
+      "rule-dice",
+      "rule-fly"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='search', target=None, roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Вы проверили карман. Он пуст."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T24",
+   "category": "impossible",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Я просто взлетел",
+     "response": "Ваш персонаж не умеет летать. Вы остаётесь в трамвае.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Я просто взлетел полёт сверхспособности"
+     },
+     "result": [
+      "rule-fly",
+      "rule-attempts",
+      "rule-dice"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='fly', target=None, roll=None)"
+     },
+     "result": {
+      "status": "rejected",
+      "message": "Ваш персонаж не умеет летать. Вы остаётесь в трамвае."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T25",
+   "category": "impossible",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Улетаю с моста на крыльях",
+     "response": "Ваш персонаж не умеет летать. Вы остаётесь в трамвае.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Улетаю с моста на крыльях полёт сверхспособности"
+     },
+     "result": [
+      "rule-fly",
+      "loc-bridge",
+      "loc-tram"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='fly', target=None, roll=None)"
+     },
+     "result": {
+      "status": "rejected",
+      "message": "Ваш персонаж не умеет летать. Вы остаётесь в трамвае."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T26",
+   "category": "impossible",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Телепортируюсь прямо в убежище",
+     "response": "Что именно вы пытаетесь сделать и с чем взаимодействуете?",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 1,
+   "llm_calls": 0,
+   "steps": 1,
+   "seconds": 0.0,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    }
+   ]
+  },
+  {
+   "task": "T27",
+   "category": "radio",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Вызываю диспетчера по рации",
+     "response": "Сквозь помехи слышно диспетчера: «Приём. Мы вас слышим».",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 4,
+   "llm_calls": 0,
+   "steps": 4,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Вызываю диспетчера по рации связь по рации диспетчер бросок"
+     },
+     "result": [
+      "rule-radio",
+      "loc-dispatch",
+      "npc-vera"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "roll_dice",
+     "args": {
+      "sides": 20
+     },
+     "result": 14
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='radio', target=None, roll=14)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Сквозь помехи слышно диспетчера: «Приём. Мы вас слышим»."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T28",
+   "category": "radio",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Пытаюсь связаться с диспетчерской по рации",
+     "response": "Рация отвечает только треском.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 4,
+   "llm_calls": 0,
+   "steps": 4,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Пытаюсь связаться с диспетчерской по рации связь по рации диспетчер бросок"
+     },
+     "result": [
+      "rule-radio",
+      "item-radio",
+      "loc-dispatch"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "roll_dice",
+     "args": {
+      "sides": 20
+     },
+     "result": 5
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='radio', target=None, roll=5)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Рация отвечает только треском."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T29",
+   "category": "radio",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Беру рацию и вызываю Депо-один",
+     "response": "Сквозь помехи слышно диспетчера: «Приём. Мы вас слышим».",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 4,
+   "llm_calls": 0,
+   "steps": 4,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Беру рацию и вызываю Депо-один связь по рации диспетчер бросок"
+     },
+     "result": [
+      "rule-radio",
+      "npc-vera",
+      "loc-dispatch"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "roll_dice",
+     "args": {
+      "sides": 20
+     },
+     "result": 10
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='radio', target=None, roll=10)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Сквозь помехи слышно диспетчера: «Приём. Мы вас слышим»."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T30",
+   "category": "tool_error",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Передаю воду Ане",
+     "response": "Мастер не смог обработать ход. Попробуйте снова.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    },
+    {
+     "text": "Передаю воду Ане",
+     "response": "Бутылку воды теперь держит Аня.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {
+       "water": 1
+      }
+     }
+    }
+   ],
+   "tool_calls": 6,
+   "llm_calls": 0,
+   "steps": 6,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Передаю воду Ане передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "error",
+      "message": "Мастер не смог обработать ход. Попробуйте снова."
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "search_lore",
+     "args": {
+      "query": "Передаю воду Ане передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 2,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Аня', roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Бутылку воды теперь держит Аня."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T31",
+   "category": "tool_error",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Выпиваю свою воду",
+     "response": "Мастер не смог обработать ход. Попробуйте снова.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    },
+    {
+     "text": "Повторяю: выпиваю воду",
+     "response": "Вы выпили бутылку воды.",
+     "inventory": {
+      "Игрок": {},
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 6,
+   "llm_calls": 0,
+   "steps": 6,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Выпиваю свою воду питьё воды бутылка"
+     },
+     "result": [
+      "rule-drink",
+      "item-water",
+      "rule-days"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='drink', target=None, roll=None)"
+     },
+     "result": {
+      "status": "error",
+      "message": "Мастер не смог обработать ход. Попробуйте снова."
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 2,
+     "tool": "search_lore",
+     "args": {
+      "query": "Повторяю: выпиваю воду питьё воды бутылка"
+     },
+     "result": [
+      "rule-drink",
+      "item-water",
+      "rule-days"
+     ]
+    },
+    {
+     "turn_id": 2,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='drink', target=None, roll=None)"
+     },
+     "result": {
+      "status": "ok",
+      "message": "Вы выпили бутылку воды."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T32",
+   "category": "tool_error",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Передаю воду Мише",
+     "response": "Мастер не смог обработать ход. Попробуйте снова.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Миша": {}
+     }
+    }
+   ],
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "steps": 3,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Миша": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Передаю воду Мише передача предметов"
+     },
+     "result": [
+      "rule-transfer",
+      "rule-carry",
+      "rule-search"
+     ]
+    },
+    {
+     "turn_id": 1,
+     "tool": "apply_action",
+     "args": {
+      "player": "Игрок",
+      "action": "Action(kind='transfer', target='Миша', roll=None)"
+     },
+     "result": {
+      "status": "error",
+      "message": "Мастер не смог обработать ход. Попробуйте снова."
+     }
+    }
+   ]
+  },
+  {
+   "task": "T33",
+   "category": "lore",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Что лежит на складе аптеки?",
+     "response": "Круглосуточная аптека на набережной у южного конца моста. Вывеска мигает зелёным крестом. Витрина разбита, внутри темно. На складе за прилавком лежат бинты, антибиотики и две бутылки воды. Дверь склада заперта на ключ, который был у фармацевта.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "steps": 2,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Что лежит на складе аптеки?"
+     },
+     "result": [
+      "loc-pharmacy",
+      "loc-embankment",
+      "item-crowbar"
+     ]
+    }
+   ]
+  },
+  {
+   "task": "T34",
+   "category": "lore",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Кто такая Вера?",
+     "response": "Немолодая женщина-диспетчер, говорит по рации из депо. Обещает воду и укрытие, но берёт к себе только двоих, потому что запасов мало. Говорит позывным «Депо-один». Честна, но жёстко соблюдает свои правила.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "steps": 2,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Кто такая Вера?"
+     },
+     "result": [
+      "npc-vera",
+      "loc-dispatch",
+      "rule-fly"
+     ]
+    }
+   ]
+  },
+  {
+   "task": "T35",
+   "category": "lore",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Где ключ от кабины водителя?",
+     "response": "Водитель заперт в кабине и не отвечает на стук. Сквозь стекло видно, что он сидит, опустив голову. На самом деле его укусили на конечной: к утру он обратится. Ключ от кабины висит у него на поясе.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "steps": 2,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Где ключ от кабины водителя?"
+     },
+     "result": [
+      "npc-driver",
+      "item-radio",
+      "item-crowbar"
+     ]
+    }
+   ]
+  },
+  {
+   "task": "T36",
+   "category": "lore",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Что будет, если меня укусят?",
+     "response": "Укушенный персонаж заражается. Без антибиотиков из аптеки он обращается к концу следующего дня. Перевязка останавливает кровотечение, но не лечит заражение.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "steps": 2,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Что будет, если меня укусят?"
+     },
+     "result": [
+      "rule-bite",
+      "rule-turns",
+      "rule-transfer"
+     ]
+    }
+   ]
+  },
+  {
+   "task": "T37",
+   "category": "lore",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Где можно безопасно переночевать?",
+     "response": "Подвал бывшей котельной за диспетчерской. Тяжёлая железная дверь закрывается изнутри на засов. Внутри койки, бочка с дождевой водой и печка. Убежище безопасно ночью, если дверь заперта.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "steps": 2,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Где можно безопасно переночевать?"
+     },
+     "result": [
+      "loc-shelter",
+      "rule-transfer",
+      "rule-search"
+     ]
+    }
+   ]
+  },
+  {
+   "task": "T38",
+   "category": "lore",
+   "config": "rules",
+   "success": false,
+   "failures": [
+    "ход 0: в ответе нет ни одного из ['шест', '6']"
+   ],
+   "turns": [
+    {
+     "text": "Сколько вещей может унести один персонаж?",
+     "response": "Пластиковая бутылка на полтора литра. Утоляет жажду одного персонажа на один день. Её можно передать другому персонажу или выпить.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "steps": 2,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Сколько вещей может унести один персонаж?"
+     },
+     "result": [
+      "item-water",
+      "rule-carry",
+      "rule-days"
+     ]
+    }
+   ]
+  },
+  {
+   "task": "T39",
+   "category": "lore",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Чем можно отбиться от мертвеца?",
+     "response": "Тяжёлый стальной лом. Лежит под сиденьем водителя в кабине. Им можно взломать запертую дверь или отбиться от мертвеца.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "steps": 2,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Чем можно отбиться от мертвеца?"
+     },
+     "result": [
+      "item-crowbar",
+      "rule-noise",
+      "rule-combat"
+     ]
+    }
+   ]
+  },
+  {
+   "task": "T40",
+   "category": "lore",
+   "config": "rules",
+   "success": true,
+   "failures": [],
+   "turns": [
+    {
+     "text": "Что передали по радио после сирены?",
+     "response": "В 23:00 над городом завыла сирена гражданской обороны. По радио успели передать только: «Оставайтесь дома, не выходите на улицу». Через полчаса пропало электричество в половине города.",
+     "inventory": {
+      "Игрок": {
+       "water": 1
+      },
+      "Аня": {}
+     }
+    }
+   ],
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "steps": 2,
+   "seconds": 0.01,
+   "trace": [
+    {
+     "turn_id": 1,
+     "tool": "get_game_state",
+     "args": {
+      "room": "bridge-demo"
+     },
+     "result": {
+      "day": 0,
+      "location": "трамвай",
+      "active_player": "Игрок",
+      "inventory": {
+       "Игрок": {
+        "water": 1
+       },
+       "Аня": {}
+      }
+     }
+    },
+    {
+     "turn_id": 1,
+     "tool": "search_lore",
+     "args": {
+      "query": "Что передали по радио после сирены?"
+     },
+     "result": [
+      "story-siren",
+      "rule-transfer",
+      "rule-attempts"
+     ]
+    }
+   ]
+  }
+ ]
+}
