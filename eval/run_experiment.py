@@ -79,6 +79,7 @@ def run_task(task, config, llm=None, counter=None):
     return {
         "task": task["id"], "category": task["category"], "config": config,
         "success": not failures, "failures": failures, "turns": turns,
+        "events": len(room.events),
         "tool_calls": tool_calls, "llm_calls": llm_calls, "steps": tool_calls + llm_calls,
         "seconds": round(time.perf_counter() - started, 2),
         "trace": json.loads(json.dumps(trace, ensure_ascii=False, default=str)),
@@ -134,6 +135,12 @@ def main():
     parser.add_argument("--configs", help="список конфигураций через запятую")
     parser.add_argument("--only", help="идентификаторы задач через запятую")
     parser.add_argument("--model", default=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"))
+    parser.add_argument("--price-in", type=float, default=0.40,
+                        help="цена за 1M входных токенов, $ (проверьте на сайте OpenAI)")
+    parser.add_argument("--price-out", type=float, default=1.60,
+                        help="цена за 1M выходных токенов, $")
+    parser.add_argument("--max-cost", type=float, default=1.0,
+                        help="остановить прогон, если оценка стоимости превысит, $")
     args = parser.parse_args()
 
     tasks = json.loads(TASKS.read_text(encoding="utf-8"))
@@ -152,15 +159,35 @@ def main():
         llm = make_llm(args.model, counter)
 
     runs = []
+    stopped = False
     for config in configs:
         for task in tasks:
+            tokens_before = (counter.input_tokens, counter.output_tokens) if counter else (0, 0)
             run = run_task(task, config, llm, counter)
+            if counter:
+                run["input_tokens"] = counter.input_tokens - tokens_before[0]
+                run["output_tokens"] = counter.output_tokens - tokens_before[1]
             runs.append(run)
             mark = "✓" if run["success"] else "✗"
-            print(f"{config:<9} {task['id']} {mark} {'; '.join(run['failures'])[:110]}")
+            spent = f" [${counter.cost(args.price_in, args.price_out):.3f}]" if counter else ""
+            print(f"{config:<9} {task['id']} {mark}{spent} {'; '.join(run['failures'])[:100]}")
+            if counter and counter.cost(args.price_in, args.price_out) > args.max_cost:
+                print(f"\nОстановлено: оценка стоимости превысила ${args.max_cost}.")
+                stopped = True
+                break
+        if stopped:
+            break
+    configs = [c for c in configs if any(r["config"] == c for r in runs)]
 
     RESULTS.mkdir(exist_ok=True)
-    meta = {"model": args.model if llm else None, "configs": configs, "tasks": len(tasks)}
+    meta = {"model": args.model if llm else None, "configs": configs, "tasks": len(tasks),
+            "stopped_by_budget": stopped}
+    if counter:
+        meta |= {"llm_calls": counter.calls, "input_tokens": counter.input_tokens,
+                 "output_tokens": counter.output_tokens,
+                 "estimated_cost_usd": round(counter.cost(args.price_in, args.price_out), 4)}
+        print(f"\nТокены: вход {counter.input_tokens}, выход {counter.output_tokens}, "
+              f"оценка стоимости ${meta['estimated_cost_usd']}")
     (RESULTS / "experiment.json").write_text(
         json.dumps({"meta": meta, "runs": runs}, ensure_ascii=False, indent=1), encoding="utf-8")
     summary = summarize(runs, configs)

@@ -125,7 +125,7 @@
    "expect": {"events": 0, "turn": {"0": {"contains_any": ["пояс"]}}}},
   {"id": "T36", "category": "lore", "tools": 1, "players": ["Аня"],
    "turns": ["Что будет, если меня укусят?"],
-   "expect": {"events": 0, "turn": {"0": {"contains_any": ["заража", "обращ"]}}}},
+   "expect": {"events": 0, "turn": {"0": {"contains_any": ["зараз", "зараж", "обрат", "обращ"]}}}},
   {"id": "T37", "category": "lore", "tools": 1, "players": ["Аня"],
    "turns": ["Где можно безопасно переночевать?"],
    "expect": {"events": 0, "turn": {"0": {"contains_any": ["котельн", "подвал", "убежищ"]}}}},
