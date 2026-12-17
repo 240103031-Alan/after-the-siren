@@ -11,6 +11,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from openai_actions import InterpretationError, OpenAIInterpreter
+from rag import make_retriever
 
 
 OPENING = (
@@ -20,13 +21,16 @@ OPENING = (
 )
 NAMES = {"Аня": r"ан[яеию]", "Миша": r"миш[аеиу]", "Олег": r"олег(?:а|у)?"}
 
-RULES = {
-    "look": "При осмотре вагона видны находящиеся в нём персонажи и водитель.",
-    "transfer": "Передать можно только предмет из своего инвентаря.",
-    "drink": "Для питья нужна бутылка воды в своём инвентаре.",
-    "search": "При обыске можно найти только то, что есть в указанном месте.",
-    "fly": "У пассажиров трамвая нет возможности летать.",
-    "radio": "Бросок d20 от 10 позволяет связаться с диспетчером.",
+# Подсказка для поиска по лору: к реплике игрока добавляется тема действия,
+# чтобы ретривер нашёл соответствующее правило мира.
+LORE_HINTS = {
+    "look": "трамвай салон пассажиры водитель",
+    "transfer": "передача предметов",
+    "drink": "питьё воды бутылка",
+    "search": "обыск карманы найти",
+    "fly": "полёт сверхспособности",
+    "radio": "связь по рации диспетчер бросок",
+    "ask": "",
 }
 
 
@@ -75,6 +79,10 @@ def parse_action(text):
         return Action("radio")
     if re.search(r"кто.*(?:рядом|вагон|здесь|вокруг)|осматр\w* вагон|осмотр\w* вагон", text):
         return Action("look")
+    if text.rstrip().endswith("?") or re.match(
+        r"(?:что|кто|где|как|какие|какой|можно|расскажи|почему|сколько)\b", text
+    ):
+        return Action("ask")
     return Action("unknown")
 
 
@@ -87,11 +95,16 @@ def find_recipient(text):
 
 
 class Master:
-    def __init__(self, room, *, dice=None, fail_next=False, interpreter=None):
+    def __init__(self, room, *, dice=None, fail_next=False, interpreter=None,
+                 narrator=None, retriever=None):
         self.room = room
         self.dice = dice if dice is not None else lambda: random.randint(1, 20)
         self.fail_next = fail_next
         self.interpreter = interpreter
+        # narrator(question, fragments) -> текст ответа по найденным фрагментам лора.
+        # Без LLM ответом служит текст самого релевантного фрагмента.
+        self.narrator = narrator
+        self.retriever = retriever if retriever is not None else make_retriever()
         self.trace = []
         self.pending = None
         self.turn_id = 0
@@ -154,7 +167,9 @@ class Master:
         action = turn["action"]
         if action.kind == "unknown":
             return {"response": "Что именно вы пытаетесь сделать и с чем взаимодействуете?"}
-        self.search_lore(turn["turn_id"], action.kind)
+        fragments = self.search_lore(turn["turn_id"], action.kind, turn["text"])
+        if action.kind == "ask":
+            return {"response": self.answer_from_lore(turn["text"], fragments)}
         if action.kind == "look":
             names = [name for name in self.room.inventory if name != turn["player"]]
             nearby = f'Рядом с вами {", ".join(names)}. ' if names else ""
@@ -175,8 +190,24 @@ class Master:
             "inventory": copy.deepcopy(self.room.inventory),
         })
 
-    def search_lore(self, turn_id, kind):
-        return self.record(turn_id, "search_lore", {"kind": kind}, RULES[kind])
+    def search_lore(self, turn_id, kind, text=""):
+        """RAG-инструмент: найти фрагменты справочника мира по реплике и типу действия."""
+        query = f"{text} {LORE_HINTS.get(kind, '')}".strip()
+        try:
+            docs = self.retriever.invoke(query)
+        except Exception as error:  # сбой поиска не должен ронять ход
+            return self.record(turn_id, "search_lore", {"query": query}, {"error": str(error)})
+        fragments = [{"id": d.metadata["id"], "text": d.page_content} for d in docs]
+        self.record(turn_id, "search_lore", {"query": query}, [f["id"] for f in fragments])
+        return fragments
+
+    def answer_from_lore(self, question, fragments):
+        if not isinstance(fragments, list) or not fragments:
+            return "Об этом в мире пока ничего не известно."
+        if self.narrator is not None:
+            return self.narrator(question, fragments)
+        title, _, body = fragments[0]["text"].partition(". ")
+        return body or title
 
     def roll_dice(self, turn_id):
         return self.record(turn_id, "roll_dice", {"sides": 20}, self.dice())
@@ -270,7 +301,14 @@ def run_demo():
     print("\nТрассировка хода с рацией")
     for entry in radio.trace:
         print(entry)
-    print("\nВсе 8 проверок пройдены.")
+
+    lore = Master(Room.with_players("Аня"))
+    before = copy.deepcopy(lore.room.inventory)
+    assert "антибиотик" in play(lore, "Что лежит на складе аптеки?")
+    assert lore.room.inventory == before and not lore.room.events
+    assert "pharmacy" in " ".join(lore.trace[-1]["result"][:1])
+    print("\nRAG: найденные фрагменты —", lore.trace[-1]["result"])
+    print("\nВсе 9 проверок пройдены.")
 
 
 if __name__ == "__main__":

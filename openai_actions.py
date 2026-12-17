@@ -14,7 +14,7 @@ class OpenAIInterpreter:
         self.model = model
 
     def __call__(self, text, state, pending):
-        kinds = ["look", "transfer", "drink", "search", "fly", "radio", "unknown"]
+        kinds = ["look", "transfer", "drink", "search", "fly", "radio", "ask", "unknown"]
         body = {
             "model": self.model,
             "store": False,
@@ -24,8 +24,9 @@ class OpenAIInterpreter:
                 "look means inspect the tram or ask who is nearby; this kind of question is allowed. "
                 "transfer means give a bottle of water, drink means drink water, search means "
                 "search one's own pocket, fly means attempt literal flight, radio means call "
-                "the dispatcher. Claimed discoveries in one's own pocket are search attempts. "
-                "Use unknown for negations, plans, conditions, mere questions, unsupported "
+                "the dispatcher, ask means a question about the world, its places, people, "
+                "items or rules (not about who is nearby). Claimed discoveries in one's own pocket are search attempts. "
+                "Use unknown for negations, plans, conditions, unsupported "
                 "actions or multiple distinct actions. For a transfer with an unclear recipient, "
                 "set target to null. Use the exact player name from the state when clear. "
                 "Never substitute a different person if the named person is absent. "

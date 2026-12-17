@@ -1,0 +1,760 @@
+[
+  {
+    "mode": "bm25",
+    "Hit@1": 0.5476190476190477,
+    "Recall@3": 0.6626984126984127,
+    "Recall@5": 0.7222222222222222,
+    "MRR": 0.6598113857042427,
+    "misses": [
+      {
+        "query": "Что лежит на складе аптеки?",
+        "expected": [
+          "loc-pharmacy"
+        ],
+        "top3": [
+          "item-crowbar",
+          "loc-pharmacy",
+          "rule-healing"
+        ]
+      },
+      {
+        "query": "Где достать антибиотики?",
+        "expected": [
+          "loc-pharmacy",
+          "rule-bite"
+        ],
+        "top3": [
+          "rule-healing",
+          "loc-pharmacy",
+          "rule-turns"
+        ]
+      },
+      {
+        "query": "Меня укусили, что со мной будет?",
+        "expected": [
+          "rule-bite"
+        ],
+        "top3": [
+          "npc-driver",
+          "rule-turns",
+          "rule-attempts"
+        ]
+      },
+      {
+        "query": "Можно ли улететь с моста?",
+        "expected": [
+          "rule-fly"
+        ],
+        "top3": [
+          "npc-misha",
+          "loc-bridge",
+          "loc-tram"
+        ]
+      },
+      {
+        "query": "Я хочу телепортироваться в убежище",
+        "expected": [
+          "rule-fly"
+        ],
+        "top3": [
+          "loc-shelter",
+          "rule-fly",
+          "rule-movement"
+        ]
+      },
+      {
+        "query": "Что будет, если я закричу?",
+        "expected": [
+          "rule-noise"
+        ],
+        "top3": [
+          "rule-turns",
+          "rule-attempts",
+          "rule-transfer"
+        ]
+      },
+      {
+        "query": "Как убить зомби?",
+        "expected": [
+          "npc-dead",
+          "rule-combat"
+        ],
+        "top3": [
+          "rule-turns",
+          "rule-attempts",
+          "rule-transfer"
+        ]
+      },
+      {
+        "query": "Какой бросок нужен для успеха?",
+        "expected": [
+          "rule-dice"
+        ],
+        "top3": [
+          "rule-combat",
+          "rule-radio",
+          "rule-attempts"
+        ]
+      },
+      {
+        "query": "Что значит выпавшая единица на кубике?",
+        "expected": [
+          "rule-dice"
+        ],
+        "top3": [
+          "rule-turns",
+          "rule-attempts",
+          "rule-transfer"
+        ]
+      },
+      {
+        "query": "На сколько хватает одной бутылки?",
+        "expected": [
+          "rule-drink",
+          "item-water"
+        ],
+        "top3": [
+          "item-medkit",
+          "loc-pharmacy",
+          "rule-turns"
+        ]
+      },
+      {
+        "query": "Что случится без воды два дня?",
+        "expected": [
+          "rule-days"
+        ],
+        "top3": [
+          "rule-bite",
+          "rule-drink",
+          "rule-days"
+        ]
+      },
+      {
+        "query": "Когда заканчивается день?",
+        "expected": [
+          "rule-days"
+        ],
+        "top3": [
+          "item-water",
+          "rule-drink",
+          "rule-days"
+        ]
+      },
+      {
+        "query": "Можно ли второй раз обыскать то же место?",
+        "expected": [
+          "rule-search"
+        ],
+        "top3": [
+          "rule-turns",
+          "rule-attempts",
+          "rule-transfer"
+        ]
+      },
+      {
+        "query": "Отдам бутылку человеку на другом берегу",
+        "expected": [
+          "rule-transfer"
+        ],
+        "top3": [
+          "rule-turns",
+          "rule-attempts",
+          "rule-transfer"
+        ]
+      },
+      {
+        "query": "Могу ли я ходить за другого игрока?",
+        "expected": [
+          "rule-turns"
+        ],
+        "top3": [
+          "rule-search",
+          "rule-turns",
+          "rule-attempts"
+        ]
+      },
+      {
+        "query": "Сколько вещей можно унести?",
+        "expected": [
+          "rule-carry"
+        ],
+        "top3": [
+          "rule-turns",
+          "rule-attempts",
+          "rule-transfer"
+        ]
+      },
+      {
+        "query": "Как добраться от моста до аптеки?",
+        "expected": [
+          "rule-movement",
+          "loc-embankment"
+        ],
+        "top3": [
+          "item-radio",
+          "rule-healing",
+          "rule-bite"
+        ]
+      },
+      {
+        "query": "Откуда идут мертвецы?",
+        "expected": [
+          "loc-bridge"
+        ],
+        "top3": [
+          "npc-dead",
+          "rule-noise",
+          "loc-bridge"
+        ]
+      },
+      {
+        "query": "Почему в городе нет электричества?",
+        "expected": [
+          "story-siren",
+          "loc-tram"
+        ],
+        "top3": [
+          "rule-turns",
+          "rule-attempts",
+          "rule-transfer"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "bm25_stem",
+    "Hit@1": 0.6666666666666666,
+    "Recall@3": 0.746031746031746,
+    "Recall@5": 0.7817460317460316,
+    "MRR": 0.7517095338523909,
+    "misses": [
+      {
+        "query": "Где достать антибиотики?",
+        "expected": [
+          "loc-pharmacy",
+          "rule-bite"
+        ],
+        "top3": [
+          "rule-healing",
+          "rule-bite",
+          "loc-pharmacy"
+        ]
+      },
+      {
+        "query": "Меня укусили, что со мной будет?",
+        "expected": [
+          "rule-bite"
+        ],
+        "top3": [
+          "npc-driver",
+          "rule-turns",
+          "rule-attempts"
+        ]
+      },
+      {
+        "query": "Можно ли улететь с моста?",
+        "expected": [
+          "rule-fly"
+        ],
+        "top3": [
+          "loc-bridge",
+          "loc-tram",
+          "npc-misha"
+        ]
+      },
+      {
+        "query": "Я хочу телепортироваться в убежище",
+        "expected": [
+          "rule-fly"
+        ],
+        "top3": [
+          "loc-shelter",
+          "rule-fly",
+          "rule-movement"
+        ]
+      },
+      {
+        "query": "Что будет, если я закричу?",
+        "expected": [
+          "rule-noise"
+        ],
+        "top3": [
+          "rule-turns",
+          "rule-attempts",
+          "rule-transfer"
+        ]
+      },
+      {
+        "query": "Как убить зомби?",
+        "expected": [
+          "npc-dead",
+          "rule-combat"
+        ],
+        "top3": [
+          "rule-turns",
+          "rule-attempts",
+          "rule-transfer"
+        ]
+      },
+      {
+        "query": "Какой бросок нужен для успеха?",
+        "expected": [
+          "rule-dice"
+        ],
+        "top3": [
+          "rule-combat",
+          "rule-radio",
+          "rule-dice"
+        ]
+      },
+      {
+        "query": "Что случится без воды два дня?",
+        "expected": [
+          "rule-days"
+        ],
+        "top3": [
+          "rule-bite",
+          "rule-drink",
+          "rule-days"
+        ]
+      },
+      {
+        "query": "Когда заканчивается день?",
+        "expected": [
+          "rule-days"
+        ],
+        "top3": [
+          "item-water",
+          "rule-drink",
+          "rule-days"
+        ]
+      },
+      {
+        "query": "Отдам бутылку человеку на другом берегу",
+        "expected": [
+          "rule-transfer"
+        ],
+        "top3": [
+          "item-water",
+          "rule-drink",
+          "loc-bridge"
+        ]
+      },
+      {
+        "query": "Могу ли я ходить за другого игрока?",
+        "expected": [
+          "rule-turns"
+        ],
+        "top3": [
+          "item-water",
+          "rule-turns",
+          "rule-search"
+        ]
+      },
+      {
+        "query": "Я говорю, что убил всех зомби одним ударом",
+        "expected": [
+          "rule-attempts",
+          "rule-combat"
+        ],
+        "top3": [
+          "npc-vera",
+          "npc-dead",
+          "rule-combat"
+        ]
+      },
+      {
+        "query": "Сколько вещей можно унести?",
+        "expected": [
+          "rule-carry"
+        ],
+        "top3": [
+          "rule-turns",
+          "rule-attempts",
+          "rule-transfer"
+        ]
+      },
+      {
+        "query": "Откуда идут мертвецы?",
+        "expected": [
+          "loc-bridge"
+        ],
+        "top3": [
+          "npc-dead",
+          "rule-noise",
+          "rule-combat"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "tfidf",
+    "Hit@1": 0.6190476190476191,
+    "Recall@3": 0.7817460317460319,
+    "Recall@5": 0.8730158730158729,
+    "MRR": 0.7479166666666667,
+    "misses": [
+      {
+        "query": "Где достать антибиотики?",
+        "expected": [
+          "loc-pharmacy",
+          "rule-bite"
+        ],
+        "top3": [
+          "rule-healing",
+          "rule-bite",
+          "loc-pharmacy"
+        ]
+      },
+      {
+        "query": "Меня укусили, что со мной будет?",
+        "expected": [
+          "rule-bite"
+        ],
+        "top3": [
+          "npc-driver",
+          "rule-bite",
+          "rule-attempts"
+        ]
+      },
+      {
+        "query": "Кто такая Вера?",
+        "expected": [
+          "npc-vera"
+        ],
+        "top3": [
+          "loc-dispatch",
+          "npc-vera",
+          "rule-fly"
+        ]
+      },
+      {
+        "query": "Можно ли улететь с моста?",
+        "expected": [
+          "rule-fly"
+        ],
+        "top3": [
+          "loc-bridge",
+          "rule-combat",
+          "item-water"
+        ]
+      },
+      {
+        "query": "Что будет, если я закричу?",
+        "expected": [
+          "rule-noise"
+        ],
+        "top3": [
+          "loc-shelter",
+          "rule-transfer",
+          "item-radio"
+        ]
+      },
+      {
+        "query": "Мертвецы реагируют на свет?",
+        "expected": [
+          "npc-dead",
+          "item-flashlight"
+        ],
+        "top3": [
+          "rule-noise",
+          "npc-dead",
+          "loc-bridge"
+        ]
+      },
+      {
+        "query": "Как убить зомби?",
+        "expected": [
+          "npc-dead",
+          "rule-combat"
+        ],
+        "top3": [
+          "npc-oleg",
+          "rule-attempts",
+          "item-crowbar"
+        ]
+      },
+      {
+        "query": "Какой бросок нужен для успеха?",
+        "expected": [
+          "rule-dice"
+        ],
+        "top3": [
+          "rule-radio",
+          "rule-combat",
+          "rule-dice"
+        ]
+      },
+      {
+        "query": "Когда заканчивается день?",
+        "expected": [
+          "rule-days"
+        ],
+        "top3": [
+          "rule-bite",
+          "loc-shelter",
+          "rule-carry"
+        ]
+      },
+      {
+        "query": "Отдам бутылку человеку на другом берегу",
+        "expected": [
+          "rule-transfer"
+        ],
+        "top3": [
+          "item-water",
+          "rule-drink",
+          "loc-pharmacy"
+        ]
+      },
+      {
+        "query": "Могу ли я ходить за другого игрока?",
+        "expected": [
+          "rule-turns"
+        ],
+        "top3": [
+          "item-water",
+          "rule-search",
+          "rule-turns"
+        ]
+      },
+      {
+        "query": "Я говорю, что убил всех зомби одним ударом",
+        "expected": [
+          "rule-attempts",
+          "rule-combat"
+        ],
+        "top3": [
+          "npc-vera",
+          "rule-combat",
+          "npc-dead"
+        ]
+      },
+      {
+        "query": "Сколько вещей можно унести?",
+        "expected": [
+          "rule-carry"
+        ],
+        "top3": [
+          "rule-combat",
+          "rule-carry",
+          "rule-search"
+        ]
+      },
+      {
+        "query": "Как добраться от моста до аптеки?",
+        "expected": [
+          "rule-movement",
+          "loc-embankment"
+        ],
+        "top3": [
+          "item-radio",
+          "loc-embankment",
+          "rule-healing"
+        ]
+      },
+      {
+        "query": "Опасно ли идти ночью без света?",
+        "expected": [
+          "rule-movement",
+          "item-flashlight"
+        ],
+        "top3": [
+          "loc-shelter",
+          "item-flashlight",
+          "rule-days"
+        ]
+      },
+      {
+        "query": "Откуда идут мертвецы?",
+        "expected": [
+          "loc-bridge"
+        ],
+        "top3": [
+          "npc-dead",
+          "rule-noise",
+          "rule-combat"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "hybrid",
+    "Hit@1": 0.6428571428571429,
+    "Recall@3": 0.746031746031746,
+    "Recall@5": 0.8174603174603176,
+    "MRR": 0.7519307081807082,
+    "misses": [
+      {
+        "query": "Где достать антибиотики?",
+        "expected": [
+          "loc-pharmacy",
+          "rule-bite"
+        ],
+        "top3": [
+          "rule-healing",
+          "rule-bite",
+          "loc-pharmacy"
+        ]
+      },
+      {
+        "query": "Меня укусили, что со мной будет?",
+        "expected": [
+          "rule-bite"
+        ],
+        "top3": [
+          "npc-driver",
+          "rule-turns",
+          "rule-attempts"
+        ]
+      },
+      {
+        "query": "Можно ли улететь с моста?",
+        "expected": [
+          "rule-fly"
+        ],
+        "top3": [
+          "loc-bridge",
+          "npc-misha",
+          "loc-tram"
+        ]
+      },
+      {
+        "query": "Я хочу телепортироваться в убежище",
+        "expected": [
+          "rule-fly"
+        ],
+        "top3": [
+          "loc-shelter",
+          "rule-fly",
+          "rule-movement"
+        ]
+      },
+      {
+        "query": "Что будет, если я закричу?",
+        "expected": [
+          "rule-noise"
+        ],
+        "top3": [
+          "rule-transfer",
+          "rule-drink",
+          "rule-search"
+        ]
+      },
+      {
+        "query": "Мертвецы реагируют на свет?",
+        "expected": [
+          "npc-dead",
+          "item-flashlight"
+        ],
+        "top3": [
+          "rule-noise",
+          "npc-dead",
+          "item-flashlight"
+        ]
+      },
+      {
+        "query": "Как убить зомби?",
+        "expected": [
+          "npc-dead",
+          "rule-combat"
+        ],
+        "top3": [
+          "rule-attempts",
+          "rule-drink",
+          "rule-fly"
+        ]
+      },
+      {
+        "query": "Какой бросок нужен для успеха?",
+        "expected": [
+          "rule-dice"
+        ],
+        "top3": [
+          "rule-combat",
+          "rule-radio",
+          "rule-dice"
+        ]
+      },
+      {
+        "query": "Что случится без воды два дня?",
+        "expected": [
+          "rule-days"
+        ],
+        "top3": [
+          "rule-bite",
+          "rule-days",
+          "rule-drink"
+        ]
+      },
+      {
+        "query": "Когда заканчивается день?",
+        "expected": [
+          "rule-days"
+        ],
+        "top3": [
+          "item-water",
+          "rule-days",
+          "rule-drink"
+        ]
+      },
+      {
+        "query": "Отдам бутылку человеку на другом берегу",
+        "expected": [
+          "rule-transfer"
+        ],
+        "top3": [
+          "item-water",
+          "rule-drink",
+          "loc-bridge"
+        ]
+      },
+      {
+        "query": "Могу ли я ходить за другого игрока?",
+        "expected": [
+          "rule-turns"
+        ],
+        "top3": [
+          "item-water",
+          "rule-turns",
+          "rule-search"
+        ]
+      },
+      {
+        "query": "Я говорю, что убил всех зомби одним ударом",
+        "expected": [
+          "rule-attempts",
+          "rule-combat"
+        ],
+        "top3": [
+          "npc-vera",
+          "npc-dead",
+          "rule-combat"
+        ]
+      },
+      {
+        "query": "Сколько вещей можно унести?",
+        "expected": [
+          "rule-carry"
+        ],
+        "top3": [
+          "rule-transfer",
+          "rule-search",
+          "rule-turns"
+        ]
+      },
+      {
+        "query": "Откуда идут мертвецы?",
+        "expected": [
+          "loc-bridge"
+        ],
+        "top3": [
+          "npc-dead",
+          "rule-noise",
+          "rule-combat"
+        ]
+      }
+    ]
+  }
+]
